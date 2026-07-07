@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.ApexLedger.domain.LedgerEventIdempotencyTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.ApexLedger.domain.LedgerEventIdempotencyTest
