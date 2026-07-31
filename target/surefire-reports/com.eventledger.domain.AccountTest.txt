@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.eventledger.domain.AccountTest
 -------------------------------------------------------------------------------
-Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.eventledger.domain.AccountTest
+Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.eventledger.domain.AccountTest

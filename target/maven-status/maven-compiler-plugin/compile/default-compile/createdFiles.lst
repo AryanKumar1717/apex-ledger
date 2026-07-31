@@ -3,6 +3,7 @@ com\eventledger\config\ApexLedgerConfig$BatchLock.class
 com\eventledger\config\ApexLedgerConfig$Transaction.class
 com\eventledger\controller\AccountController.class
 com\eventledger\dto\response\AccountBalanceResponse.class
+com\eventledger\service\ReconciliationServiceImpl.class
 com\eventledger\config\ApexLedgerConfig.class
 META-INF\spring-configuration-metadata.json
 com\eventledger\domain\entity\Payout.class
@@ -13,6 +14,7 @@ com\eventledger\exception\LockAcquisitionException.class
 com\eventledger\exception\InsufficientBalanceException.class
 com\eventledger\dto\response\ManifestResponse.class
 com\eventledger\service\ManifestServiceImpl.class
+com\eventledger\dto\response\ReconciliationResult.class
 com\eventledger\repository\JournalEntryRepository.class
 com\eventledger\repository\LedgerEventRepository.class
 com\eventledger\service\PostingServiceImpl.class
@@ -20,12 +22,14 @@ com\eventledger\service\PayoutServiceImpl.class
 com\eventledger\service\PostingService.class
 com\eventledger\dto\request\PostTransactionRequest.class
 com\eventledger\dto\response\PayoutResponse.class
+com\eventledger\controller\ReconciliationController.class
 com\eventledger\controller\PayoutController.class
 com\eventledger\repository\BatchLockRepository.class
 com\eventledger\exception\IdempotencyConflictException.class
 com\eventledger\ApexLedgerApplication.class
 com\eventledger\exception\InvalidStateTransitionException.class
 com\eventledger\dto\request\ProcessManifestRequest.class
+com\eventledger\dto\response\ReconciliationBatchResponse.class
 com\eventledger\exception\StaleOwnerException.class
 com\eventledger\controller\TransactionController.class
 com\eventledger\dto\response\TransactionResponse.class
@@ -37,6 +41,7 @@ com\eventledger\domain\valueobject\Money.class
 com\eventledger\dto\request\CreatePayoutRequest.class
 com\eventledger\exception\UnsupportedCurrencyException.class
 com\eventledger\repository\AccountRepository.class
+com\eventledger\service\ReconciliationService.class
 com\eventledger\config\ApexLedgerConfig$Idempotency.class
 com\eventledger\domain\entity\LedgerEvent.class
 com\eventledger\config\GlobalExceptionHandler.class

@@ -3,14 +3,17 @@ package com.eventledger.service;
 import com.eventledger.config.ApexLedgerConfig;
 import com.eventledger.domain.entity.Account;
 import com.eventledger.domain.entity.JournalEntry;
+import com.eventledger.domain.entity.LedgerEvent;
 import com.eventledger.domain.entity.ManifestEntity;
 import com.eventledger.domain.enums.AccountType;
+import com.eventledger.domain.enums.EventType;
 import com.eventledger.domain.enums.ManifestStage;
 import com.eventledger.domain.valueobject.Money;
 import com.eventledger.dto.request.ProcessManifestRequest;
 import com.eventledger.dto.response.ManifestResponse;
 import com.eventledger.exception.AccountNotFoundException;
 import com.eventledger.repository.AccountRepository;
+import com.eventledger.repository.LedgerEventRepository;
 import com.eventledger.repository.ManifestRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,6 +44,9 @@ class ManifestServiceTest {
     @Mock
     private PostingService postingService;
 
+    @Mock
+    private LedgerEventRepository ledgerEventRepository;
+
     private ApexLedgerConfig config;
     private ManifestServiceImpl manifestService;
 
@@ -53,11 +59,11 @@ class ManifestServiceTest {
                 new ApexLedgerConfig.Idempotency(30),
                 new ApexLedgerConfig.Transaction(30)
         );
-        manifestService = new ManifestServiceImpl(manifestRepository, accountRepository, postingService, config);
+        manifestService = new ManifestServiceImpl(manifestRepository, accountRepository, postingService, ledgerEventRepository, config);
     }
 
     @Test
-    void processManifest_successfulEndToEnd() {
+    void processManifest_successfulEndToEnd_recordsStageAuditEvents() {
         UUID sourceId = UUID.randomUUID();
         UUID destId = UUID.randomUUID();
         UUID manifestId = UUID.randomUUID();
@@ -87,6 +93,14 @@ class ManifestServiceTest {
         assertThat(response.settled()).isTrue();
 
         verify(postingService, times(1)).postTransaction(eq(sourceId), eq(destId), eq(Money.of("100.00", "USD")), eq(idempotencyKey), anyString());
+
+        // Verify 4 stage audit events (RECEIVED->VALIDATED, VALIDATED->ENRICHED, ENRICHED->APPLIED, APPLIED->SETTLED)
+        verify(ledgerEventRepository, times(4)).save(argThat((LedgerEvent event) ->
+                event.getEventType() == EventType.MANIFEST_STAGE &&
+                        event.getAccountId().equals(sourceId) &&
+                        event.getTransactionId().equals(manifestId) &&
+                        event.getAmount().compareTo(new BigDecimal("100.00")) == 0
+        ));
     }
 
     @Test
@@ -116,6 +130,7 @@ class ManifestServiceTest {
         assertThat(response.message()).contains("already processed");
 
         verifyNoInteractions(postingService);
+        verifyNoInteractions(ledgerEventRepository);
     }
 
     @Test
@@ -138,5 +153,6 @@ class ManifestServiceTest {
 
         verify(manifestRepository, atLeastOnce()).save(argThat(m -> m.getCurrentStage() == ManifestStage.RECEIVED));
         verifyNoInteractions(postingService);
+        verifyNoInteractions(ledgerEventRepository);
     }
 }

@@ -2,7 +2,9 @@ package com.eventledger.service;
 
 import com.eventledger.config.ApexLedgerConfig;
 import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.entity.LedgerEvent;
 import com.eventledger.domain.entity.ManifestEntity;
+import com.eventledger.domain.enums.EventType;
 import com.eventledger.domain.enums.ManifestStage;
 import com.eventledger.domain.valueobject.Money;
 import com.eventledger.domain.valueobject.SupportedCurrency;
@@ -11,6 +13,7 @@ import com.eventledger.dto.response.ManifestResponse;
 import com.eventledger.exception.AccountNotFoundException;
 import com.eventledger.exception.CurrencyMismatchException;
 import com.eventledger.repository.AccountRepository;
+import com.eventledger.repository.LedgerEventRepository;
 import com.eventledger.repository.ManifestRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,16 +27,19 @@ public class ManifestServiceImpl implements ManifestService {
     private final ManifestRepository manifestRepository;
     private final AccountRepository accountRepository;
     private final PostingService postingService;
+    private final LedgerEventRepository ledgerEventRepository;
     private final ApexLedgerConfig config;
 
     public ManifestServiceImpl(
             ManifestRepository manifestRepository,
             AccountRepository accountRepository,
             PostingService postingService,
+            LedgerEventRepository ledgerEventRepository,
             ApexLedgerConfig config) {
         this.manifestRepository = manifestRepository;
         this.accountRepository = accountRepository;
         this.postingService = postingService;
+        this.ledgerEventRepository = ledgerEventRepository;
         this.config = config;
     }
 
@@ -68,12 +74,16 @@ public class ManifestServiceImpl implements ManifestService {
             try {
                 if (manifest.getCurrentStage() == ManifestStage.RECEIVED) {
                     validateManifest(manifest);
+                    ManifestStage oldStage = manifest.getCurrentStage();
                     manifest.markValidated();
                     manifest = manifestRepository.save(manifest);
+                    recordManifestAuditEvent(manifest, oldStage, manifest.getCurrentStage());
                 } else if (manifest.getCurrentStage() == ManifestStage.VALIDATED) {
                     // Placeholder for external enrichment / fraud-check calls in a real system
+                    ManifestStage oldStage = manifest.getCurrentStage();
                     manifest.markEnriched();
                     manifest = manifestRepository.save(manifest);
+                    recordManifestAuditEvent(manifest, oldStage, manifest.getCurrentStage());
                 } else if (manifest.getCurrentStage() == ManifestStage.ENRICHED) {
                     postingService.postTransaction(
                             manifest.getSourceAccountId(),
@@ -82,11 +92,15 @@ public class ManifestServiceImpl implements ManifestService {
                             manifest.getIdempotencyKey(),
                             "Manifest " + manifest.getManifestId()
                     );
+                    ManifestStage oldStage = manifest.getCurrentStage();
                     manifest.markApplied();
                     manifest = manifestRepository.save(manifest);
+                    recordManifestAuditEvent(manifest, oldStage, manifest.getCurrentStage());
                 } else if (manifest.getCurrentStage() == ManifestStage.APPLIED) {
+                    ManifestStage oldStage = manifest.getCurrentStage();
                     manifest.markSettled();
                     manifest = manifestRepository.save(manifest);
+                    recordManifestAuditEvent(manifest, oldStage, manifest.getCurrentStage());
                 }
             } catch (Exception ex) {
                 manifest.incrementRetryCount();
@@ -106,6 +120,23 @@ public class ManifestServiceImpl implements ManifestService {
                 manifest.getCurrentStage() == ManifestStage.SETTLED,
                 "Manifest processed successfully"
         );
+    }
+
+    private void recordManifestAuditEvent(ManifestEntity manifest, ManifestStage oldStage, ManifestStage newStage) {
+        String metadata = oldStage.name() + "->" + newStage.name();
+        String auditKey = manifest.getIdempotencyKey() + ":" + metadata;
+        Money money = Money.of(manifest.getAmount(), manifest.getCurrency());
+        LedgerEvent auditEvent = new LedgerEvent(
+                UUID.randomUUID(),
+                manifest.getSourceAccountId(),
+                manifest.getManifestId(),
+                money,
+                EventType.MANIFEST_STAGE,
+                auditKey,
+                null,
+                metadata
+        );
+        ledgerEventRepository.save(auditEvent);
     }
 
     private void validateManifest(ManifestEntity manifest) {

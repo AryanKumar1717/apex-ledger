@@ -1,4 +1,5 @@
 com\eventledger\domain\JournalEntryTest.class
+com\eventledger\service\PayoutServiceTest.class
 com\eventledger\controller\ManifestControllerTest.class
 com\eventledger\service\ManifestServiceTest.class
 com\eventledger\controller\TransactionControllerTest.class
@@ -8,6 +9,8 @@ com\eventledger\domain\AccountTest.class
 com\eventledger\domain\MoneyTest.class
 com\eventledger\controller\PayoutControllerTest.class
 com\eventledger\controller\AccountControllerTest.class
+com\eventledger\service\ReconciliationServiceTest.class
+com\eventledger\controller\ReconciliationControllerTest.class
 com\eventledger\domain\ManifestEntityTest.class
 com\eventledger\domain\PayoutTest.class
 com\eventledger\domain\SupportedCurrencyTest.class

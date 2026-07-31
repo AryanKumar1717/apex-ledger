@@ -1,7 +1,9 @@
 package com.eventledger.service;
 
 import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.entity.LedgerEvent;
 import com.eventledger.domain.entity.Payout;
+import com.eventledger.domain.enums.EventType;
 import com.eventledger.domain.enums.PayoutStatus;
 import com.eventledger.domain.valueobject.Money;
 import com.eventledger.dto.request.CreatePayoutRequest;
@@ -11,6 +13,7 @@ import com.eventledger.exception.CurrencyMismatchException;
 import com.eventledger.exception.InvalidStateTransitionException;
 import com.eventledger.exception.PayoutNotFoundException;
 import com.eventledger.repository.AccountRepository;
+import com.eventledger.repository.LedgerEventRepository;
 import com.eventledger.repository.PayoutRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,10 +26,15 @@ public class PayoutServiceImpl implements PayoutService {
 
     private final PayoutRepository payoutRepository;
     private final AccountRepository accountRepository;
+    private final LedgerEventRepository ledgerEventRepository;
 
-    public PayoutServiceImpl(PayoutRepository payoutRepository, AccountRepository accountRepository) {
+    public PayoutServiceImpl(
+            PayoutRepository payoutRepository,
+            AccountRepository accountRepository,
+            LedgerEventRepository ledgerEventRepository) {
         this.payoutRepository = payoutRepository;
         this.accountRepository = accountRepository;
+        this.ledgerEventRepository = ledgerEventRepository;
     }
 
     @Override
@@ -60,7 +68,9 @@ public class PayoutServiceImpl implements PayoutService {
         Payout payout = payoutRepository.findById(payoutId)
                 .orElseThrow(() -> new PayoutNotFoundException(payoutId));
 
+        PayoutStatus oldStatus = payout.getStatus();
         PayoutStatus targetStatus = request.targetStatus();
+
         if (targetStatus == PayoutStatus.PROCESSING) {
             payout.markProcessing();
         } else if (targetStatus == PayoutStatus.SENT) {
@@ -73,7 +83,24 @@ public class PayoutServiceImpl implements PayoutService {
             throw new InvalidStateTransitionException(payout.getStatus().name(), targetStatus != null ? targetStatus.name() : "NULL");
         }
 
-        return payoutRepository.save(payout);
+        Payout savedPayout = payoutRepository.save(payout);
+
+        String metadata = oldStatus.name() + "->" + savedPayout.getStatus().name();
+        String auditKey = savedPayout.getIdempotencyKey() + ":" + metadata;
+        Money money = Money.of(savedPayout.getAmount(), savedPayout.getCurrency());
+        LedgerEvent auditEvent = new LedgerEvent(
+                UUID.randomUUID(),
+                savedPayout.getAccountId(),
+                savedPayout.getPayoutId(),
+                money,
+                EventType.PAYOUT_TRANSITION,
+                auditKey,
+                null,
+                metadata
+        );
+        ledgerEventRepository.save(auditEvent);
+
+        return savedPayout;
     }
 
     @Override

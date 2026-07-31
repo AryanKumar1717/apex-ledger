@@ -20,6 +20,14 @@ public interface LedgerEventRepository extends JpaRepository<LedgerEvent, UUID> 
 
     List<LedgerEvent> findByTransactionId(UUID transactionId);
 
+    /*
+     * Note: transactionId is reused as the correlation/entity ID for audit trail events.
+     * For monetary journal entries, transactionId = transactionId.
+     * For payout status transitions, transactionId = payoutId.
+     * For manifest stage transitions, transactionId = manifestId.
+     */
+    List<LedgerEvent> findByTransactionIdAndEventType(UUID transactionId, EventType eventType);
+
     List<LedgerEvent> findAllByIdempotencyKey(String idempotencyKey);
 
     @Query("""
