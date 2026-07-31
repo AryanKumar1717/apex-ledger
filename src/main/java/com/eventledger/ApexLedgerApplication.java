@@ -1,4 +1,4 @@
-package com.ApexLedger;
+package com.eventledger;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

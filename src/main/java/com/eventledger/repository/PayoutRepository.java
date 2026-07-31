@@ -1,7 +1,7 @@
-package com.ApexLedger.repository;
+package com.eventledger.repository;
 
-import com.ApexLedger.domain.entity.Payout;
-import com.ApexLedger.domain.enums.PayoutStatus;
+import com.eventledger.domain.entity.Payout;
+import com.eventledger.domain.enums.PayoutStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

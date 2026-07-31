@@ -1,7 +1,7 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.domain.entity.BatchLock;
-import com.ApexLedger.exception.StaleOwnerException;
+import com.eventledger.domain.entity.BatchLock;
+import com.eventledger.exception.StaleOwnerException;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

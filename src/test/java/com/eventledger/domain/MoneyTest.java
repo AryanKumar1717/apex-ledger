@@ -1,6 +1,6 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.domain.valueobject.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

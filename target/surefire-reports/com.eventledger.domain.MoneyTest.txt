@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
-Test set: com.ApexLedger.domain.PayoutTest
+Test set: com.eventledger.domain.MoneyTest
 -------------------------------------------------------------------------------
-Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.ApexLedger.domain.PayoutTest
+Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.eventledger.domain.MoneyTest

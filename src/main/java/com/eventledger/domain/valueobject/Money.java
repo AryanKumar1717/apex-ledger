@@ -1,4 +1,4 @@
-package com.ApexLedger.domain.valueobject;
+package com.eventledger.domain.valueobject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

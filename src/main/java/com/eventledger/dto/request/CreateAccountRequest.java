@@ -1,6 +1,6 @@
-package com.ApexLedger.dto.request;
+package com.eventledger.dto.request;
 
-import com.ApexLedger.domain.enums.AccountType;
+import com.eventledger.domain.enums.AccountType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;

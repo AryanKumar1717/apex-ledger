@@ -1,10 +1,10 @@
-package com.ApexLedger.domain.entity;
+package com.eventledger.domain.entity;
 
-import com.ApexLedger.domain.enums.AccountType;
-import com.ApexLedger.exception.CurrencyMismatchException;
-import com.ApexLedger.exception.InsufficientBalanceException;
-import com.ApexLedger.domain.valueobject.Money;
-import com.ApexLedger.domain.valueobject.SupportedCurrency;
+import com.eventledger.domain.enums.AccountType;
+import com.eventledger.exception.CurrencyMismatchException;
+import com.eventledger.exception.InsufficientBalanceException;
+import com.eventledger.domain.valueobject.Money;
+import com.eventledger.domain.valueobject.SupportedCurrency;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

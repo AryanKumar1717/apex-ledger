@@ -1,9 +1,9 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.domain.entity.Payout;
-import com.ApexLedger.domain.enums.PayoutStatus;
-import com.ApexLedger.exception.InvalidStateTransitionException;
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.domain.entity.Payout;
+import com.eventledger.domain.enums.PayoutStatus;
+import com.eventledger.exception.InvalidStateTransitionException;
+import com.eventledger.domain.valueobject.Money;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

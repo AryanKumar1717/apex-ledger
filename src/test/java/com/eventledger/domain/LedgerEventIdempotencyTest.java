@@ -1,8 +1,8 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.domain.entity.LedgerEvent;
-import com.ApexLedger.domain.enums.EventType;
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.domain.entity.LedgerEvent;
+import com.eventledger.domain.enums.EventType;
+import com.eventledger.domain.valueobject.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

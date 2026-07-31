@@ -1,4 +1,4 @@
-package com.ApexLedger.exception;
+package com.eventledger.exception;
 
 public class LedgerInvariantViolationException extends RuntimeException {
 

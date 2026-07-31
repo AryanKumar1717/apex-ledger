@@ -1,6 +1,6 @@
-package com.ApexLedger.domain.valueobject;
+package com.eventledger.domain.valueobject;
 
-import com.ApexLedger.exception.UnsupportedCurrencyException;
+import com.eventledger.exception.UnsupportedCurrencyException;
 
 import java.util.Currency;
 import java.util.Map;

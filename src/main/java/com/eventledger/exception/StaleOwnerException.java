@@ -1,4 +1,4 @@
-package com.ApexLedger.exception;
+package com.eventledger.exception;
 
 import java.util.UUID;
 

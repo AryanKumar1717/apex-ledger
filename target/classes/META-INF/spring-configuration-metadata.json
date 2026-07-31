@@ -1,0 +1,84 @@
+{
+  "groups": [
+    {
+      "name": "apex-ledger",
+      "type": "com.eventledger.config.ApexLedgerConfig",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig"
+    },
+    {
+      "name": "apex-ledger.batch-lock",
+      "type": "com.eventledger.config.ApexLedgerConfig$BatchLock",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig",
+      "sourceMethod": "batchLock()"
+    },
+    {
+      "name": "apex-ledger.cleanup",
+      "type": "com.eventledger.config.ApexLedgerConfig$Cleanup",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig",
+      "sourceMethod": "cleanup()"
+    },
+    {
+      "name": "apex-ledger.idempotency",
+      "type": "com.eventledger.config.ApexLedgerConfig$Idempotency",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig",
+      "sourceMethod": "idempotency()"
+    },
+    {
+      "name": "apex-ledger.manifest-processing",
+      "type": "com.eventledger.config.ApexLedgerConfig$ManifestProcessing",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig",
+      "sourceMethod": "manifestProcessing()"
+    },
+    {
+      "name": "apex-ledger.transaction",
+      "type": "com.eventledger.config.ApexLedgerConfig$Transaction",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig",
+      "sourceMethod": "transaction()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "apex-ledger.batch-lock.acquire-timeout-millis",
+      "type": "java.lang.Long",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$BatchLock",
+      "defaultValue": 5000
+    },
+    {
+      "name": "apex-ledger.batch-lock.ttl-seconds",
+      "type": "java.lang.Long",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$BatchLock",
+      "defaultValue": 30
+    },
+    {
+      "name": "apex-ledger.cleanup.expired-lock-cleanup-interval-seconds",
+      "type": "java.lang.Long",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$Cleanup",
+      "defaultValue": 300
+    },
+    {
+      "name": "apex-ledger.idempotency.retention-days",
+      "type": "java.lang.Integer",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$Idempotency",
+      "defaultValue": 30
+    },
+    {
+      "name": "apex-ledger.manifest-processing.max-retry-attempts",
+      "type": "java.lang.Integer",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$ManifestProcessing",
+      "defaultValue": 3
+    },
+    {
+      "name": "apex-ledger.manifest-processing.retry-delay-millis",
+      "type": "java.lang.Long",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$ManifestProcessing",
+      "defaultValue": 500
+    },
+    {
+      "name": "apex-ledger.transaction.timeout-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.eventledger.config.ApexLedgerConfig$Transaction",
+      "defaultValue": 30
+    }
+  ],
+  "hints": []
+}

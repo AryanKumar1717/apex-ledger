@@ -1,6 +1,6 @@
-package com.ApexLedger.dto.response;
+package com.eventledger.dto.response;
 
-import com.ApexLedger.domain.enums.AccountType;
+import com.eventledger.domain.enums.AccountType;
 
 import java.math.BigDecimal;
 import java.time.Instant;

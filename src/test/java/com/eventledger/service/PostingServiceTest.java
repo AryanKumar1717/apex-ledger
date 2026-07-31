@@ -1,14 +1,14 @@
-package com.ApexLedger.service;
+package com.eventledger.service;
 
-import com.ApexLedger.domain.entity.Account;
-import com.ApexLedger.domain.entity.JournalEntry;
-import com.ApexLedger.domain.enums.AccountType;
-import com.ApexLedger.exception.AccountNotFoundException;
-import com.ApexLedger.exception.CurrencyMismatchException;
-import com.ApexLedger.exception.InsufficientBalanceException;
-import com.ApexLedger.domain.valueobject.Money;
-import com.ApexLedger.repository.AccountRepository;
-import com.ApexLedger.repository.JournalEntryRepository;
+import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.entity.JournalEntry;
+import com.eventledger.domain.enums.AccountType;
+import com.eventledger.exception.AccountNotFoundException;
+import com.eventledger.exception.CurrencyMismatchException;
+import com.eventledger.exception.InsufficientBalanceException;
+import com.eventledger.domain.valueobject.Money;
+import com.eventledger.repository.AccountRepository;
+import com.eventledger.repository.JournalEntryRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

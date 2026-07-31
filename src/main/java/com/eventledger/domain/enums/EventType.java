@@ -1,4 +1,4 @@
-package com.ApexLedger.domain.enums;
+package com.eventledger.domain.enums;
 
 public enum EventType {
     CREDIT,

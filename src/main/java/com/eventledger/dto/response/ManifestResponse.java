@@ -1,6 +1,6 @@
-package com.ApexLedger.dto.response;
+package com.eventledger.dto.response;
 
-import com.ApexLedger.domain.enums.ManifestStage;
+import com.eventledger.domain.enums.ManifestStage;
 
 import java.util.UUID;
 

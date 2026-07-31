@@ -1,7 +1,7 @@
-package com.ApexLedger.repository;
+package com.eventledger.repository;
 
-import com.ApexLedger.domain.entity.LedgerEvent;
-import com.ApexLedger.domain.enums.EventType;
+import com.eventledger.domain.entity.LedgerEvent;
+import com.eventledger.domain.enums.EventType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

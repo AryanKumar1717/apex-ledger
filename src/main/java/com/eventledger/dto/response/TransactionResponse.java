@@ -1,4 +1,4 @@
-package com.ApexLedger.dto.response;
+package com.eventledger.dto.response;
 
 import java.math.BigDecimal;
 import java.time.Instant;

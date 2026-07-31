@@ -1,6 +1,6 @@
-package com.ApexLedger.repository;
+package com.eventledger.repository;
 
-import com.ApexLedger.domain.entity.BatchLock;
+import com.eventledger.domain.entity.BatchLock;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

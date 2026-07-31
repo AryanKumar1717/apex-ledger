@@ -1,11 +1,11 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.domain.entity.Account;
-import com.ApexLedger.domain.enums.AccountType;
-import com.ApexLedger.exception.CurrencyMismatchException;
-import com.ApexLedger.exception.InsufficientBalanceException;
-import com.ApexLedger.exception.UnsupportedCurrencyException;
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.enums.AccountType;
+import com.eventledger.exception.CurrencyMismatchException;
+import com.eventledger.exception.InsufficientBalanceException;
+import com.eventledger.exception.UnsupportedCurrencyException;
+import com.eventledger.domain.valueobject.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

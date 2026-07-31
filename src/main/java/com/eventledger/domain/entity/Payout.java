@@ -1,8 +1,8 @@
-package com.ApexLedger.domain.entity;
+package com.eventledger.domain.entity;
 
-import com.ApexLedger.exception.InvalidStateTransitionException;
-import com.ApexLedger.domain.enums.PayoutStatus;
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.exception.InvalidStateTransitionException;
+import com.eventledger.domain.enums.PayoutStatus;
+import com.eventledger.domain.valueobject.Money;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

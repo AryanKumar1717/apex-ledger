@@ -1,6 +1,6 @@
-package com.ApexLedger.repository;
+package com.eventledger.repository;
 
-import com.ApexLedger.domain.entity.JournalEntry;
+import com.eventledger.domain.entity.JournalEntry;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

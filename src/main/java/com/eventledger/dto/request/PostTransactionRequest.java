@@ -1,4 +1,4 @@
-package com.ApexLedger.dto.request;
+package com.eventledger.dto.request;
 
 import jakarta.validation.constraints.*;
 

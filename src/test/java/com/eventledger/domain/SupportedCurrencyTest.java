@@ -1,7 +1,7 @@
-package com.ApexLedger.domain;
+package com.eventledger.domain;
 
-import com.ApexLedger.exception.UnsupportedCurrencyException;
-import com.ApexLedger.domain.valueobject.SupportedCurrency;
+import com.eventledger.exception.UnsupportedCurrencyException;
+import com.eventledger.domain.valueobject.SupportedCurrency;
 import org.junit.jupiter.api.Test;
 
 import java.util.Currency;

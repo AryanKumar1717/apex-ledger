@@ -1,6 +1,6 @@
-package com.ApexLedger.domain.entity;
+package com.eventledger.domain.entity;
 
-import com.ApexLedger.exception.StaleOwnerException;
+import com.eventledger.exception.StaleOwnerException;
 import jakarta.persistence.*;
 
 import java.time.Instant;

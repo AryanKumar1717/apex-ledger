@@ -1,7 +1,7 @@
-package com.ApexLedger.service;
+package com.eventledger.service;
 
-import com.ApexLedger.domain.entity.JournalEntry;
-import com.ApexLedger.domain.valueobject.Money;
+import com.eventledger.domain.entity.JournalEntry;
+import com.eventledger.domain.valueobject.Money;
 
 import java.util.UUID;
 

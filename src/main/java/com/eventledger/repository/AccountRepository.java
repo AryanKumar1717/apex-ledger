@@ -1,7 +1,7 @@
-package com.ApexLedger.repository;
+package com.eventledger.repository;
 
-import com.ApexLedger.domain.entity.Account;
-import com.ApexLedger.domain.enums.AccountType;
+import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.enums.AccountType;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

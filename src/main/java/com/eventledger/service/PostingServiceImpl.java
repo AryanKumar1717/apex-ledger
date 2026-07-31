@@ -1,12 +1,12 @@
-package com.ApexLedger.service;
+package com.eventledger.service;
 
-import com.ApexLedger.domain.entity.Account;
-import com.ApexLedger.domain.entity.JournalEntry;
-import com.ApexLedger.exception.AccountNotFoundException;
-import com.ApexLedger.exception.CurrencyMismatchException;
-import com.ApexLedger.domain.valueobject.Money;
-import com.ApexLedger.repository.AccountRepository;
-import com.ApexLedger.repository.JournalEntryRepository;
+import com.eventledger.domain.entity.Account;
+import com.eventledger.domain.entity.JournalEntry;
+import com.eventledger.exception.AccountNotFoundException;
+import com.eventledger.exception.CurrencyMismatchException;
+import com.eventledger.domain.valueobject.Money;
+import com.eventledger.repository.AccountRepository;
+import com.eventledger.repository.JournalEntryRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
