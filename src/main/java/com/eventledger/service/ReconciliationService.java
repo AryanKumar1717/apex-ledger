@@ -1,5 +1,6 @@
 package com.eventledger.service;
 
+import com.eventledger.domain.entity.ReconciliationViolation;
 import com.eventledger.dto.response.ReconciliationResult;
 
 import java.util.List;
@@ -10,4 +11,8 @@ public interface ReconciliationService {
     ReconciliationResult reconcile(UUID accountId);
 
     List<ReconciliationResult> reconcileAll();
+
+    List<ReconciliationViolation> getOpenViolations();
+
+    ReconciliationViolation resolveViolation(UUID violationId);
 }

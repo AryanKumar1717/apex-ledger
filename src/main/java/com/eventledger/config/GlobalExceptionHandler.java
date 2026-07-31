@@ -47,6 +47,12 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.NOT_FOUND, "Payout Not Found", "payout-not-found", ex.getMessage(), request);
     }
 
+    @ExceptionHandler(com.eventledger.exception.ReconciliationViolationNotFoundException.class)
+    public ProblemDetail handleViolationNotFound(com.eventledger.exception.ReconciliationViolationNotFoundException ex, HttpServletRequest request) {
+        log.warn("Reconciliation violation not found: {}", ex.getMessage());
+        return problem(HttpStatus.NOT_FOUND, "Reconciliation Violation Not Found", "violation-not-found", ex.getMessage(), request);
+    }
+
     @ExceptionHandler(IdempotencyConflictException.class)
     public ProblemDetail handleIdempotencyConflict(IdempotencyConflictException ex, HttpServletRequest request) {
         log.warn("Idempotency conflict: {}", ex.getMessage());

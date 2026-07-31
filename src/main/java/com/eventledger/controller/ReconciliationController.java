@@ -1,5 +1,6 @@
 package com.eventledger.controller;
 
+import com.eventledger.domain.entity.ReconciliationViolation;
 import com.eventledger.dto.response.ReconciliationBatchResponse;
 import com.eventledger.dto.response.ReconciliationResult;
 import com.eventledger.service.ReconciliationService;
@@ -38,5 +39,17 @@ public class ReconciliationController {
                 mismatched
         );
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/violations")
+    public ResponseEntity<List<ReconciliationViolation>> getOpenViolations() {
+        List<ReconciliationViolation> violations = reconciliationService.getOpenViolations();
+        return ResponseEntity.ok(violations);
+    }
+
+    @PostMapping("/violations/{violationId}/resolve")
+    public ResponseEntity<ReconciliationViolation> resolveViolation(@PathVariable UUID violationId) {
+        ReconciliationViolation resolved = reconciliationService.resolveViolation(violationId);
+        return ResponseEntity.ok(resolved);
     }
 }

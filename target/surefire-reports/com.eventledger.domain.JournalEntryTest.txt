@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.eventledger.domain.JournalEntryTest
 -------------------------------------------------------------------------------
-Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.eventledger.domain.JournalEntryTest
+Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.eventledger.domain.JournalEntryTest

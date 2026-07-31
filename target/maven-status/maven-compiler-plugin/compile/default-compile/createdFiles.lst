@@ -18,6 +18,7 @@ com\eventledger\dto\response\ReconciliationResult.class
 com\eventledger\repository\JournalEntryRepository.class
 com\eventledger\repository\LedgerEventRepository.class
 com\eventledger\service\PostingServiceImpl.class
+com\eventledger\exception\ReconciliationViolationNotFoundException.class
 com\eventledger\service\PayoutServiceImpl.class
 com\eventledger\service\PostingService.class
 com\eventledger\dto\request\PostTransactionRequest.class
@@ -28,7 +29,9 @@ com\eventledger\repository\BatchLockRepository.class
 com\eventledger\exception\IdempotencyConflictException.class
 com\eventledger\ApexLedgerApplication.class
 com\eventledger\exception\InvalidStateTransitionException.class
+com\eventledger\repository\ReconciliationViolationRepository.class
 com\eventledger\dto\request\ProcessManifestRequest.class
+com\eventledger\domain\entity\ReconciliationViolation.class
 com\eventledger\dto\response\ReconciliationBatchResponse.class
 com\eventledger\exception\StaleOwnerException.class
 com\eventledger\controller\TransactionController.class

@@ -5,6 +5,7 @@ C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\domain\valueobject\Mone
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\domain\entity\JournalEntry.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\exception\StaleOwnerException.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\service\PayoutService.java
+C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\exception\ReconciliationViolationNotFoundException.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\service\AccountServiceImpl.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\service\ManifestService.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\dto\response\ManifestResponse.java
@@ -12,6 +13,7 @@ C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\exception\InsufficientB
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\controller\ReconciliationController.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\dto\request\TransitionPayoutRequest.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\exception\IdempotencyConflictException.java
+C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\repository\ReconciliationViolationRepository.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\dto\request\PostTransactionRequest.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\domain\entity\BatchLock.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\dto\response\PayoutResponse.java
@@ -52,6 +54,7 @@ C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\dto\request\ProcessMani
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\controller\ManifestController.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\config\ApexLedgerConfig.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\config\GlobalExceptionHandler.java
+C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\domain\entity\ReconciliationViolation.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\exception\LockAcquisitionException.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\repository\BatchLockRepository.java
 C:\Users\Aryan\apex-ledger\src\main\java\com\eventledger\repository\LedgerEventRepository.java
